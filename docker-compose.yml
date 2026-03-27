@@ -1,0 +1,52 @@
+# Shared Postgres for local / team dev (default).
+#   docker compose up -d
+#
+# Full stack (UI + API + DB) for demos or a shared machine — first API build is heavy.
+#   docker compose --profile full up -d --build
+#
+# Then open http://localhost:8080  (web)  ·  API docs http://localhost:8080/docs (proxied) or http://localhost:8000/docs
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: document_workspace
+    ports:
+      - "5432:5432"
+    volumes:
+      - document_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d document_workspace"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/document_workspace
+      # Comma-separated origins; leave unset to allow the nginx origin below
+      ALLOWED_ORIGINS: "http://localhost:8080,http://127.0.0.1:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  document_pgdata:

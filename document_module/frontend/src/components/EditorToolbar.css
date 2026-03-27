@@ -1,0 +1,112 @@
+/* ── Formatting toolbar ──────────────────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  background: var(--color-toolbar-bg, #1e293b);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ── Button ──────────────────────────────────────────────────────────────── */
+
+.toolbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-toolbar-fg, #e2e8f0);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.toolbar__btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.toolbar__btn--active {
+  background: rgba(99, 179, 237, 0.25) !important;
+  border-color: #63b3ed !important;
+  color: #90cdf4;
+}
+
+.toolbar__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Separator ───────────────────────────────────────────────────────────── */
+
+.toolbar__sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.15);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ── Select (heading chooser) ────────────────────────────────────────────── */
+
+.toolbar__select {
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.07);
+  color: var(--color-toolbar-fg, #e2e8f0);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar__select:focus {
+  border-color: #63b3ed;
+}
+
+/* ── Colour picker ───────────────────────────────────────────────────────── */
+
+.toolbar__color-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  color: var(--color-toolbar-fg, #e2e8f0);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+.toolbar__color-input {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* ── Editor canvas wrapper ───────────────────────────────────────────────── */
+
+.editor-canvas-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}

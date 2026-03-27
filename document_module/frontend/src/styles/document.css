@@ -1,0 +1,207 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   A4 Document Canvas styles
+   Applied to both the TipTap editor wrapper and the PDF preview iframe wrapper
+   so the two panes are visually consistent.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── A4 sheet container ──────────────────────────────────────────────────── */
+
+.a4-sheet {
+  /* ISO A4 dimensions at 96 dpi  (210mm × 297mm) */
+  width:  794px;
+  min-height: 1123px;
+
+  background: #fff;
+  padding: 96px 90px;           /* ~25mm top/bottom, ~24mm left/right        */
+  border-radius: 2px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0,0,0,0.10);
+  position: relative;
+
+  /* Typography base */
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12pt;
+  line-height: 1.6;
+  color: #111;
+}
+
+/* Print-preview ruler line (optional subtle page border) */
+.a4-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* ── TipTap core element ──────────────────────────────────────────────────── */
+
+.a4-sheet .ProseMirror {
+  outline: none;
+  min-height: 900px;
+  caret-color: #2563eb;
+}
+
+/* Placeholder text */
+.a4-sheet .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #aaa;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────── */
+
+.a4-sheet h1 {
+  font-size: 22pt;
+  font-weight: 700;
+  margin: 0 0 14pt;
+  line-height: 1.2;
+  color: #000;
+}
+
+.a4-sheet h2 {
+  font-size: 17pt;
+  font-weight: 700;
+  margin: 18pt 0 10pt;
+  line-height: 1.3;
+  color: #111;
+}
+
+.a4-sheet h3 {
+  font-size: 13pt;
+  font-weight: 600;
+  margin: 14pt 0 8pt;
+  color: #111;
+}
+
+.a4-sheet h4, .a4-sheet h5, .a4-sheet h6 {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 10pt 0 6pt;
+}
+
+/* ── Body text ────────────────────────────────────────────────────────────── */
+
+.a4-sheet p {
+  margin: 0 0 8pt;
+}
+
+/* ── Lists ────────────────────────────────────────────────────────────────── */
+
+.a4-sheet ul,
+.a4-sheet ol {
+  margin: 0 0 8pt 22pt;
+}
+
+.a4-sheet li {
+  margin-bottom: 3pt;
+}
+
+/* ── Inline formatting ────────────────────────────────────────────────────── */
+
+.a4-sheet strong, .a4-sheet b { font-weight: 700; }
+.a4-sheet em, .a4-sheet i     { font-style: italic; }
+.a4-sheet u                   { text-decoration: underline; }
+.a4-sheet s, .a4-sheet del    { text-decoration: line-through; }
+
+.a4-sheet code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10pt;
+  background: #f3f4f6;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.a4-sheet pre {
+  background: #f3f4f6;
+  padding: 10pt 12pt;
+  border-radius: 4px;
+  font-size: 10pt;
+  overflow-x: auto;
+  margin-bottom: 8pt;
+}
+
+/* ── Blockquote ───────────────────────────────────────────────────────────── */
+
+.a4-sheet blockquote {
+  border-left: 3px solid #888;
+  padding-left: 12pt;
+  color: #555;
+  font-style: italic;
+  margin: 8pt 0 8pt 0;
+}
+
+/* ── Horizontal rule ──────────────────────────────────────────────────────── */
+
+.a4-sheet hr {
+  border: none;
+  border-top: 1px solid #c0c0c0;
+  margin: 16pt 0;
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────────── */
+
+.a4-sheet table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 10pt;
+  font-size: 10.5pt;
+}
+
+.a4-sheet th,
+.a4-sheet td {
+  border: 1px solid #888;
+  padding: 5pt 7pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+.a4-sheet th {
+  background: #f0f0f0;
+  font-weight: 600;
+}
+
+/* ── TipTap table selection handle ───────────────────────────────────────── */
+
+.a4-sheet .selectedCell {
+  background: #dbeafe !important;
+}
+
+/* ── Links ────────────────────────────────────────────────────────────────── */
+
+.a4-sheet a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* ── Images ───────────────────────────────────────────────────────────────── */
+
+.a4-sheet img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 8pt auto;
+}
+
+/* ── Highlight ────────────────────────────────────────────────────────────── */
+
+.a4-sheet mark {
+  background: #fef08a;
+  color: inherit;
+  padding: 0 2px;
+}
+
+/* ── Text alignment (TipTap TextAlign extension) ─────────────────────────── */
+
+.a4-sheet [style*="text-align: left"]   { text-align: left; }
+.a4-sheet [style*="text-align: center"] { text-align: center; }
+.a4-sheet [style*="text-align: right"]  { text-align: right; }
+.a4-sheet [style*="text-align: justify"]{ text-align: justify; }
+
+/* ── Selection colour ─────────────────────────────────────────────────────── */
+
+.a4-sheet .ProseMirror-selectednode {
+  outline: 2px solid #2563eb;
+}

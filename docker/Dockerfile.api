@@ -1,0 +1,22 @@
+# API image: Python + Playwright Chromium + marker-pdf stack.
+# Build context: repository root. First build can take several minutes (ML deps).
+FROM mcr.microsoft.com/playwright/python:v1.49.0-jammy
+
+WORKDIR /app
+
+# Match image Playwright version to avoid browser/driver mismatch
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+COPY document_module/backend/requirements.txt ./backend/requirements.txt
+# Align Playwright Python wheel with the browsers baked into this image tag.
+RUN pip install --no-cache-dir -r backend/requirements.txt \
+    && pip install --no-cache-dir --force-reinstall "playwright==1.49.0"
+
+COPY document_module/backend ./backend
+COPY document_module/README.md ./README.md
+
+ENV PYTHONPATH=/app
+EXPOSE 8000
+
+# document_module root is /app; package is backend.main
+CMD ["python", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

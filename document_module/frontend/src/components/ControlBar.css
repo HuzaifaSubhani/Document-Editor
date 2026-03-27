@@ -1,0 +1,206 @@
+/* ── Control bar ─────────────────────────────────────────────────────────── */
+
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 52px;
+  background: var(--color-toolbar-bg, #1e293b);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+/* ── Brand ───────────────────────────────────────────────────────────────── */
+
+.control-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.control-bar__logo {
+  font-size: 18px;
+  color: #63b3ed;
+}
+
+.control-bar__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* ── Document info ───────────────────────────────────────────────────────── */
+
+.control-bar__doc-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  max-width: 300px;
+  overflow: hidden;
+}
+
+.doc-info__filename {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.doc-info__badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.doc-info__badge--type {
+  background: rgba(99, 179, 237, 0.20);
+  color: #90cdf4;
+}
+
+.doc-info__badge--version {
+  background: rgba(154, 230, 180, 0.20);
+  color: #9ae6b4;
+}
+
+/* ── Spacer ──────────────────────────────────────────────────────────────── */
+
+.control-bar__spacer {
+  flex: 1;
+}
+
+/* ── Actions ─────────────────────────────────────────────────────────────── */
+
+.control-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Base button ─────────────────────────────────────────────────────────── */
+
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.12s, opacity 0.12s;
+  white-space: nowrap;
+  position: relative;
+}
+
+.cb-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Variants ────────────────────────────────────────────────────────────── */
+
+.cb-btn--secondary {
+  background: rgba(255,255,255,0.08);
+  color: #e2e8f0;
+  border-color: rgba(255,255,255,0.12);
+}
+.cb-btn--secondary:hover:not(:disabled) {
+  background: rgba(255,255,255,0.14);
+}
+
+.cb-btn--primary {
+  background: #2563eb;
+  color: #fff;
+  border-color: #1d4ed8;
+}
+.cb-btn--primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.cb-btn--success {
+  background: #16a34a;
+  color: #fff;
+  border-color: #15803d;
+}
+.cb-btn--success:hover:not(:disabled) {
+  background: #15803d;
+}
+
+/* ── Button group (Save PDF / .docx) ────────────────────────────────────── */
+
+.cb-btn-group {
+  display: flex;
+  align-items: center;
+}
+
+.cb-btn-group .cb-btn--success:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.cb-btn--docx {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid rgba(255,255,255,0.2);
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+/* ── Busy state ──────────────────────────────────────────────────────────── */
+
+.cb-btn--busy {
+  cursor: wait;
+}
+
+/* ── File input (hidden inside label) ───────────────────────────────────── */
+
+.cb-btn__file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.cb-btn__file-input:disabled {
+  cursor: not-allowed;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────────────────── */
+
+.cb-spinner {
+  width: 15px;
+  height: 15px;
+  animation: cb-spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes cb-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Icon ────────────────────────────────────────────────────────────────── */
+
+.cb-icon {
+  font-size: 14px;
+  line-height: 1;
+}
